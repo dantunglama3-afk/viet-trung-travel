@@ -36,14 +36,14 @@ export default function Navbar() {
             href="/"
             className="text-slate-700 hover:text-red-600 font-medium text-sm hidden sm:inline"
           >
-            {t.home}
+            {t.navHome}
           </Link>
           <Link
             href="/admin"
             className="flex items-center gap-1 text-slate-700 hover:text-red-600 font-medium text-sm"
           >
             <ShieldCheck className="w-4 h-4" />
-            <span className="hidden sm:inline">{t.admin}</span>
+            <span className="hidden sm:inline">{t.navAdmin}</span>
           </Link>
 
           <button
