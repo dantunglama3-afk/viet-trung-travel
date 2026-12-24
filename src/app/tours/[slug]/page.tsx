@@ -2,7 +2,12 @@
 export const dynamic = "force-dynamic";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+const [slug, setSlug] = useState<string>("");
+useEffect(() => {
+  const pathSlug = window.location.pathname.split("/").pop() || "";
+  setSlug(pathSlug);
+}, []);
+
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { useLanguage } from "@/lib/LanguageContext";
