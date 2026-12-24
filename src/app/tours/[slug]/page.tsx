@@ -1,13 +1,6 @@
 "use client";
-export const dynamic = "force-dynamic";
 
 import { useEffect, useState } from "react";
-const [slug, setSlug] = useState<string>("");
-useEffect(() => {
-  const pathSlug = window.location.pathname.split("/").pop() || "";
-  setSlug(pathSlug);
-}, []);
-
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -21,10 +14,15 @@ import {
 } from "lucide-react";
 
 export default function TourDetailPage() {
-  const { slug } = useParams();
+  const [slug, setSlug] = useState<string>("");
   const { lang } = useLanguage();
   const [tour, setTour] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const pathSlug = window.location.pathname.split("/").pop() || "";
+    setSlug(pathSlug);
+  }, []);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
